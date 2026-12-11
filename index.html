@@ -370,7 +370,7 @@ const V=new T.Vector3();
 function proj(x,y,z){V.set(x,y,z).project(camera);return[(V.x+1)/2*W,(1-V.y)/2*H];}
 let tNow=0;
 function visuals(dt){tNow+=dt;
- if(L)for(const c of L.cs){const b=c.ball;const p=c.popT>0?(c.popT-=dt,1+Math.sin(c.popT*PI*2)*0.12):1;const base=Math.min(1.6,0.7+c.size/40)*0.9;
+ if(L)for(const c of L.cs){const b=c.ball;const p=c.popT>0?(c.popT-=dt,1+Math.sin(c.popT*PI*2)*0.12):1;const base=Math.min(1.6,0.7+c.size/40)*1.35;
   b.scale.setScalar(base*p);b.position.y=0.3+Math.abs(Math.sin(tNow*3+c.i))*0.06;b.rotation.y=Math.sin(tNow*0.8+c.i)*0.35;
   const[sx,sy]=proj(c.cx,0.3+base*1.25,c.cz);c.el.style.transform='translate('+(sx-c.el.offsetWidth/2)+'px,'+(sy-28)+'px)';const v=Math.floor(c.g);if(c.lastN!==v){c.lastN=v;c.elN.textContent=v;}
   c.el.classList.toggle('sel',L.sel===c);}
@@ -402,7 +402,7 @@ let toastTO=0;function toast(t,ms){const el=$('toast');el.textContent=t;el.class
 let banTO=0;function banner(h,p,ms){$('banT').textContent=h;$('banP').textContent=p;$('banP').style.display=p?'':'none';$('banner').classList.remove('hidden');clearTimeout(banTO);banTO=setTimeout(()=>$('banner').classList.add('hidden'),ms||1600);}
 function refresh(){$('hudCoins').textContent=save.coins;$('mCoins').textContent=save.coins;$('bPlay').textContent='ИГРАТЬ • '+save.level;}
 function openMenu(){state='menu';L=null;for(const s of SQ)freeSquad(s);SQ.length=0;$('labels').innerHTML='';COUNTRY.forEach(c=>{if(c.ball){c.ball.visible=true;c.act=true;c.owner=0;}});paintAll();fitCam(true);show('menu');$('hud').classList.add('hidden');refresh();}
-function paintAll(){MAP.tiles.forEach(t=>{const c=COUNTRY[t.c];_c.set(c.fc[0]);_c.lerp(_c2.set(0xffffff),0.5);if(t.border)_c.multiplyScalar(0.86);tileMesh.setColorAt(t.i,_c);});tileMesh.instanceColor.needsUpdate=true;COUNTRY.forEach(c=>{if(c.ball){c.ball.userData.ring.material=lam(0xffffff);c.ball.scale.setScalar(Math.min(1.6,0.7+c.size/40)*0.9);}});}
+function paintAll(){MAP.tiles.forEach(t=>{const c=COUNTRY[t.c];_c.set(c.fc[0]);_c.lerp(_c2.set(0xffffff),0.5);if(t.border)_c.multiplyScalar(0.86);tileMesh.setColorAt(t.i,_c);});tileMesh.instanceColor.needsUpdate=true;COUNTRY.forEach(c=>{if(c.ball){c.ball.userData.ring.material=lam(0xffffff);c.ball.scale.setScalar(Math.min(1.6,0.7+c.size/40)*1.35);}});}
 function startLevel(n){audioInit();buildLevel(n);show(null);$('hud').classList.remove('hidden');state='intro';
  banner('Уровень '+n,L.def.rivals>1?'Собери все страны! Соперников: '+L.def.rivals:'Собери все страны на карте!',1600);
  setTimeout(()=>{if(state==='intro'&&L&&L.n===n){state='play';if(!save.tut||n===1)toast('Проведи пальцем от своей синей страны к соседу — шарики побегут! 👉',4500);}},1500);}
