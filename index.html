@@ -184,7 +184,7 @@ const CBY={};COUNTRY.forEach(c=>CBY[c.id]=c);
 const HS=0.36; // hex radius
 const hx=(q,r)=>HS*SQ3*(q+r/2), hz=r=>HS*1.5*r, key=(q,r)=>q+','+r;
 const DIRS=[[1,0],[1,-1],[0,-1],[-1,0],[-1,1],[0,1]];
-const LANDR=1.05*1.45;
+const LANDR=(+(new URLSearchParams(location.search).get("lr"))||1.5)*1.45;
 const MAP=(()=>{
  const pts=COUNTRY.map(c=>[c.x,c.z]).concat(HELP.map(p=>[LX(p[0]),LZ(p[1])]));
  let minx=1e9,maxx=-1e9,minz=1e9,maxz=-1e9;pts.forEach(p=>{minx=Math.min(minx,p[0]);maxx=Math.max(maxx,p[0]);minz=Math.min(minz,p[1]);maxz=Math.max(maxz,p[1]);});
